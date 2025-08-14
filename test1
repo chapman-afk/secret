@@ -1,0 +1,10 @@
+import json
+
+def parse(response: dict) -> list[str]:
+    if 'suggest' in response and isinstance(response['suggest'], list):
+        logins = []
+        for item in response['suggest']:
+            if 'login' in item:
+                logins.append(item['login'])
+        return logins
+    return []
